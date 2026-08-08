@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
 
         configurarVideo()
         configurarApiLivro()
+        configurarViaCep()
     }
 
     private fun configurarVideo() {
@@ -104,6 +105,68 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }.start()
+        }
+    }
+
+    private fun configurarViaCep() {
+        val edtCep = findViewById<EditText>(R.id.edtCep)
+        val btnPesquisar = findViewById<Button>(R.id.btnPesquisarCep)
+        val txtResultado = findViewById<TextView>(R.id.txtResultadoCep)
+
+        btnPesquisar.setOnClickListener {
+            val cepDigitado = edtCep.text.toString()
+
+
+            if (cepDigitado.isEmpty()) {
+                Toast.makeText(this, "Por favor, digite um CEP.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (cepDigitado.length != 8) {
+                Toast.makeText(this, "O CEP deve ter 8 dígitos.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            txtResultado.text = "Buscando endereço..."
+
+            Thread {
+                try {
+                    val urlCep = "https://viacep.com.br/ws/$cepDigitado/json/"
+                    val respostaJson = URL(urlCep).readText()
+                    val jsonObjeto = JSONObject(respostaJson)
+
+                    runOnUiThread {
+
+
+                        if (jsonObjeto.has("erro")) {
+                            txtResultado.text = "CEP inexistente. Verifique o número digitado."
+                        } else {
+
+
+                            val cep = jsonObjeto.getString("cep")
+                            val logradouro = jsonObjeto.getString("logradouro")
+                            val bairro = jsonObjeto.getString("bairro")
+                            val localidade = jsonObjeto.getString("localidade") // Cidade
+                            val uf = jsonObjeto.getString("uf") // Estado
+
+                            txtResultado.text = """
+                                CEP: $cep
+                                Logradouro: $logradouro
+                                Bairro: $bairro
+                                Cidade: $localidade
+                                Estado: $uf
+                            """.trimIndent()
+
+                        }
+                    }
+                } catch (e: Exception) {
+
+                    runOnUiThread {
+                        txtResultado.text = "Erro: Falha na conexão ou serviço indisponível."
+                    }
+                }
+
+            }.start()
+
         }
     }
 }
