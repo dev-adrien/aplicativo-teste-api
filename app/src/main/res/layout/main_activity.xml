@@ -1,7 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="16dp">
 
-</LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trailer do Aplicativo"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"/>
+
+        <VideoView
+            android:id="@+id/videoView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#CCCCCC" android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnCarregarConselho"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Carregar Conselho da API"/>
+
+        <TextView
+            android:id="@+id/txtConselho"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="O conselho aparecerá aqui."
+            android:textSize="16sp"
+            android:textStyle="italic"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#CCCCCC" android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pesquisa ViaCEP"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/edtCep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Digite o CEP (somente números)"
+            android:inputType="number"
+            android:maxLength="8"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btnPesquisarCep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pesquisar CEP"/>
+
+        <TextView
+            android:id="@+id/txtResultadoCep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Resultado do endereço aparecerá aqui."
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"
+            android:textColor="#000000"/>
+
+    </LinearLayout>
+</ScrollView>
