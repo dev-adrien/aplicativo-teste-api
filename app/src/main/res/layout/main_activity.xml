@@ -25,19 +25,34 @@
 
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#CCCCCC" android:layout_marginBottom="16dp"/>
 
-        <Button
-            android:id="@+id/btnCarregarConselho"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pesquisa de Livros"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/edtNomeLivro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Carregar Conselho da API"/>
+            android:hint="Digite o nome do livro"
+            android:inputType="text"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btnPesquisarLivro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Buscar Informações"/>
 
         <TextView
-            android:id="@+id/txtConselho"
+            android:id="@+id/txtResultadoLivro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="O conselho aparecerá aqui."
+            android:text="As informações do livro aparecerão aqui."
             android:textSize="16sp"
-            android:textStyle="italic"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="16dp"/>
 
